@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+<title>AI Resume Screening</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:500px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+margin-top:50px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#2c7be5;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Resume Screening</h2>
+{% if error %}
+<div style="color:red;">
+Please upload a valid resume.
+</div>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Name" required>
+
+<input type="email" name="email" placeholder="Email" required>
+
+<textarea name="job_desc" placeholder="Job Description"></textarea>
+
+<input type="file" name="resume" required>
+
+<button type="submit">Upload Resume</button>
+
+</form>
+
+{% if score %}
+
+<h3>Match Score : {{score}}%</h3>
+
+<h4>Skills Found:</h4>
+
+{{skills}}
+
+<a href="/results/">View All Candidates</a>
+
+{% endif %}
+
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+
+<a href="{% url 'results' %}" 
+style="padding:10px 20px; background:#2a5298; color:white; text-decoration:none; border-radius:5px;">
+
+View All Uploaded Candidates
+
+</a>
+
+</div>
+
+</body>
+</html>
